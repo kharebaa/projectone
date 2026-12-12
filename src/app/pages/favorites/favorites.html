@@ -1,0 +1,7 @@
+<section class="favorites-page">
+  <h1>რჩეულები</h1>
+  @if (loading()) { <p>იტვირთება...</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (!loading() && !error() && products().length === 0) { <div class="empty"><p>რჩეულებში პროდუქტები ჯერ არ არის.</p><a routerLink="/products">პროდუქტების ნახვა</a></div> }
+  @if (products().length > 0) { <div class="favorites-grid">@for (product of products(); track product.id) { <div class="favorite-item"><app-product-card [product]="product" /><button class="remove-favorite" type="button" (click)="remove(product.id)" [disabled]="removingIds().includes(product.id)">{{ removingIds().includes(product.id) ? 'იშლება...' : '♡ რჩეულებიდან წაშლა' }}</button></div> }</div> }
+</section>

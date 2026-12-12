@@ -1,0 +1,36 @@
+<section class="account-page">
+  <aside class="account-sidebar">
+    <div class="account-summary"><div class="avatar">{{ initials }}</div><strong>{{ displayName }}</strong><small>{{ email }}</small></div>
+    <nav>
+      <a routerLink="/profile">👤 <span>ჩემი პროფილი</span></a>
+      <a routerLink="/cart">👜 <span>კალათა</span></a>
+      <a routerLink="/favorites">♡ <span>რჩეულები</span></a>
+      <a routerLink="/settings" class="active">⚙ <span>პარამეტრები</span></a>
+    </nav>
+    <button class="logout" type="button" (click)="logout()">↪ <span>გამოსვლა</span></button>
+  </aside>
+
+  <main class="settings-content">
+    <header class="page-heading"><h1>ანგარიშის პარამეტრები</h1><p>მართე უსაფრთხოებისა და ანგარიშის პარამეტრები</p></header>
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (success()) { <p class="success" role="status">{{ success() }}</p> }
+
+    <section class="panel">
+      <div class="panel-heading"><span class="green-icon">♙</span><h2>პაროლის შეცვლა</h2></div>
+      <form class="password-form" (ngSubmit)="changePassword()">
+        <div class="field"><label for="currentPassword">მიმდინარე პაროლი <b>*</b></label><input id="currentPassword" type="password" name="currentPassword" [(ngModel)]="currentPassword" autocomplete="current-password" placeholder="შეიყვანე მიმდინარე პაროლი" required></div>
+        <div class="password-row">
+          <div class="field"><label for="newPassword">ახალი პაროლი <b>*</b></label><input id="newPassword" type="password" name="newPassword" [(ngModel)]="newPassword" autocomplete="new-password" placeholder="შეიყვანე ახალი პაროლი" minlength="8" required></div>
+          <div class="field"><label for="confirmPassword">გაიმეორე ახალი პაროლი <b>*</b></label><input id="confirmPassword" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" autocomplete="new-password" placeholder="გაიმეორე ახალი პაროლი" required></div>
+        </div>
+        <button class="primary" type="submit" [disabled]="changingPassword()">{{ changingPassword() ? 'იცვლება...' : '✓ პაროლის განახლება' }}</button>
+      </form>
+    </section>
+
+    <section class="panel danger-panel">
+      <div class="panel-heading"><span class="danger-icon">⚠</span><h2>საშიში მოქმედებები</h2></div>
+      <div class="warning"><strong>ანგარიშის წაშლა</strong><p>ანგარიშის წაშლის შემდეგ მისი აღდგენა შეუძლებელია. დარწმუნდი, რომ გსურს გაგრძელება.</p></div>
+      <div class="delete-row"><div><strong>წაშალე ანგარიში</strong><p>ეს სამუდამოდ წაშლის შენს ანგარიშს და მის მონაცემებს.</p></div><button class="delete-button" type="button" (click)="deleteAccount()" [disabled]="deleting()">{{ deleting() ? 'იშლება...' : 'ანგარიშის წაშლა' }}</button></div>
+    </section>
+  </main>
+</section>

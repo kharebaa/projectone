@@ -1,0 +1,715 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+Georgian:wght@400;600;800&display=swap');
+
+:host {
+  --ink: #0d1230;
+  --ink-soft: #4b5278;
+  --paper: #eaeffd;
+  --white: #ffffff;
+  --cobalt: #3347ff;
+  --violet: #8b5cff;
+  --pink: #ff5c8a;
+  --green: #12a150;
+  --line: rgba(13, 18, 48, 0.12);
+  --on-dark: rgba(234, 239, 253, 0.75);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  display: block;
+  font-family: 'Noto Sans Georgian', 'Space Grotesk', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; background: none; }
+button:disabled { cursor: not-allowed; }
+input { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+
+.account-page {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+}
+
+
+.account-sidebar {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.6rem;
+  border-radius: 36px;
+  background: var(--ink);
+  color: var(--white);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 30px 60px -30px rgba(13, 18, 48, 0.7);
+  animation: rise 0.8s var(--ease-out) backwards;
+}
+.account-sidebar::before,
+.account-sidebar::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: glow 10s ease-in-out infinite alternate;
+}
+.account-sidebar::before {
+  width: 220px;
+  height: 220px;
+  top: -90px;
+  left: -70px;
+  background: var(--cobalt);
+}
+.account-sidebar::after {
+  width: 200px;
+  height: 200px;
+  bottom: -80px;
+  right: -60px;
+  background: var(--pink);
+  animation-direction: alternate-reverse;
+}
+
+
+.account-summary {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(234, 239, 253, 0.14);
+  text-align: center;
+}
+.avatar,
+.avatar-image {
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 25%, #9fb0ff, transparent 55%),
+    linear-gradient(145deg, var(--cobalt), var(--violet) 60%, var(--pink));
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow:
+    inset -6px -8px 16px rgba(13, 18, 48, 0.3),
+    0 18px 36px -12px rgba(139, 92, 255, 0.8);
+}
+.avatar-image {
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 36px -12px rgba(139, 92, 255, 0.8);
+}
+/* ბრუნვადი რგოლი avatar-ის გარშემო */
+.account-summary .avatar,
+.account-summary .avatar-image {
+  position: relative;
+  outline: 2px dashed rgba(159, 176, 255, 0.5);
+  outline-offset: 5px;
+  transition: transform 0.6s var(--ease-spring);
+}
+.account-summary .avatar:hover,
+.account-summary .avatar-image:hover { transform: scale(1.06) rotate(-4deg); }
+
+.account-summary strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+.account-summary small {
+  font-size: 0.85rem;
+  color: var(--on-dark);
+  word-break: break-all;
+}
+
+
+.account-sidebar nav {
+  display: grid;
+  gap: 0.3rem;
+}
+.account-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--on-dark);
+  transition: background 0.3s, color 0.3s, transform 0.5s var(--ease-spring);
+}
+.account-sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  transform: translateX(6px);
+}
+.account-sidebar nav a.active {
+  background: linear-gradient(120deg, var(--cobalt), var(--violet));
+  color: var(--white);
+  box-shadow: 0 14px 26px -14px rgba(139, 92, 255, 0.95);
+}
+
+
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(234, 239, 253, 0.2);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--on-dark);
+  transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.4s var(--ease-spring);
+}
+.logout:hover {
+  color: var(--white);
+  border-color: var(--pink);
+  background: rgba(255, 92, 138, 0.2);
+  transform: translateY(-2px);
+}
+.logout:active { transform: scale(0.96); }
+.account-sidebar :focus-visible { outline-color: var(--white); }
+
+
+.profile-content,
+.settings-content {
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+}
+
+.page-heading { animation: rise 0.8s var(--ease-out) 0.1s backwards; }
+.page-heading h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--ink) 40%, var(--cobalt), var(--violet), var(--ink) 90%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 9s linear infinite;
+}
+.page-heading p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+
+.state {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--ink-soft);
+  animation: pulse-text 1.4s ease-in-out infinite;
+}
+.error,
+.success {
+  margin: 0;
+  padding: 0.95rem 1.2rem;
+  border-radius: 18px;
+  font-weight: 600;
+}
+.error {
+  background: rgba(255, 92, 138, 0.1);
+  border-left: 4px solid var(--pink);
+  color: #c42a5a;
+  animation: shake 0.5s var(--ease-out);
+}
+.success {
+  background: rgba(18, 161, 80, 0.1);
+  border-left: 4px solid var(--green);
+  color: #0d7a3b;
+  animation: message-in 0.5s var(--ease-spring);
+}
+
+
+form {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.panel {
+  position: relative;
+  padding: clamp(1.4rem, 3.5vw, 2.2rem);
+  border-radius: 32px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  transition: box-shadow 0.5s var(--ease-out), border-color 0.3s;
+  animation: rise 0.7s var(--ease-out) backwards;
+}
+.panel:nth-child(1) { animation-delay: 0.2s; }
+.panel:nth-child(2) { animation-delay: 0.28s; }
+.panel:nth-child(3) { animation-delay: 0.36s; }
+.panel:focus-within {
+  border-color: rgba(51, 71, 255, 0.35);
+  box-shadow: 0 28px 50px -34px rgba(51, 71, 255, 0.55);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.panel-heading h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+/* კლასის სახელი "green-icon" ძველია — ფერი ბრენდის გრადიენტზეა */
+.green-icon {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--cobalt), var(--violet));
+  color: var(--white);
+  font-size: 1.15rem;
+  box-shadow: 0 12px 22px -10px rgba(51, 71, 255, 0.7);
+  transition: transform 0.5s var(--ease-spring), border-radius 0.5s var(--ease-out);
+}
+.panel:hover .green-icon {
+  transform: rotate(-8deg) scale(1.08);
+  border-radius: 50%;
+}
+
+
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.photo-row > img,
+.photo-placeholder {
+  flex: none;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+}
+.photo-row > img {
+  object-fit: cover;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--cobalt), 0 16px 28px -12px rgba(51, 71, 255, 0.6);
+  animation: pop 0.6s var(--ease-spring);
+}
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 2px dashed rgba(51, 71, 255, 0.4);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+.photo-field { flex: 1; min-width: 0; }
+.photo-field strong { font-size: 1.02rem; }
+.photo-field small {
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.2rem;
+}
+.field {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.field.full { grid-column: 1 / -1; }
+
+.field label {
+  padding-left: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+.field:focus-within label { color: var(--cobalt); }
+
+.field input {
+  width: 100%;
+  height: 3.3rem;
+  padding: 0 1.2rem;
+  border-radius: 18px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  font-size: 1rem;
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    box-shadow 0.4s var(--ease-out),
+    transform 0.4s var(--ease-spring);
+}
+.field input::placeholder {
+  color: rgba(75, 82, 120, 0.6);
+  transition: opacity 0.3s, transform 0.4s var(--ease-out);
+}
+.field input:hover { border-color: rgba(51, 71, 255, 0.35); }
+.field input:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  background: var(--white);
+  box-shadow: 0 0 0 5px rgba(51, 71, 255, 0.14), 0 14px 26px -16px rgba(51, 71, 255, 0.6);
+  transform: translateY(-2px);
+}
+.field input:focus::placeholder { opacity: 0.35; transform: translateX(6px); }
+
+/* მხოლოდ წასაკითხი (ელფოსტა) */
+.field input[readonly] {
+  border-style: dashed;
+  background: rgba(234, 239, 253, 0.5);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+.field input[readonly]:focus { transform: none; box-shadow: none; border-color: var(--line); }
+
+/* ვალიდაცია */
+.field input.ng-touched.ng-invalid {
+  border-color: var(--pink);
+  background: rgba(255, 92, 138, 0.06);
+}
+.field input.ng-touched.ng-invalid:focus { box-shadow: 0 0 0 5px rgba(255, 92, 138, 0.16); }
+
+/* თარიღის ხატულა */
+.field input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+.field input[type='date']::-webkit-calendar-picker-indicator:hover { opacity: 1; }
+
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  animation: rise 0.7s var(--ease-out) 0.44s backwards;
+}
+
+.discard {
+  height: 3.4rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: color 0.3s, border-color 0.3s, transform 0.4s var(--ease-spring);
+}
+.discard:hover {
+  color: var(--pink);
+  border-color: var(--pink);
+  transform: translateY(-2px);
+}
+.discard:active { transform: scale(0.96); }
+
+.primary {
+  position: relative;
+  height: 3.4rem;
+  padding: 0 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--ink), #1d2563);
+  color: var(--white);
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: 0 18px 32px -16px rgba(51, 71, 255, 0.8);
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-out);
+}
+.primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, var(--cobalt), var(--violet), var(--pink));
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.8s var(--ease-out);
+}
+.primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 40px -16px rgba(139, 92, 255, 0.95);
+}
+.primary:hover:not(:disabled)::before { opacity: 1; }
+.primary:hover:not(:disabled)::after { left: 130%; }
+.primary:active:not(:disabled) { transform: scale(0.97); }
+.primary:disabled {
+  background:
+    linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%) 0 0 / 200% 100%,
+    linear-gradient(120deg, var(--cobalt), var(--violet));
+  opacity: 0.9;
+  animation: loading-bar 1.2s linear infinite;
+}
+
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gradient-shift {
+  to { background-position: 250% 0; }
+}
+@keyframes glow {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.3); }
+}
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@keyframes loading-bar {
+  to { background-position: -200% 0, 0 0; }
+}
+
+
+@media (max-width: 960px) {
+  .account-page { grid-template-columns: 1fr; }
+  .account-sidebar {
+    position: relative;
+    top: 0;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 30px;
+  }
+  .account-summary {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    column-gap: 1rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+  .account-summary .avatar,
+  .account-summary .avatar-image {
+    grid-row: 1 / span 2;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .account-summary strong { align-self: end; }
+  .account-summary small { align-self: start; }
+  .account-sidebar nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .account-sidebar nav::-webkit-scrollbar { display: none; }
+  .account-sidebar nav a { white-space: nowrap; padding: 0.7rem 1rem; }
+  .account-sidebar nav a:hover { transform: none; }
+  .logout { grid-row: 1; grid-column: 2; }
+}
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .photo-row { flex-direction: column; align-items: flex-start; }
+  .photo-field { width: 100%; }
+  .panel { border-radius: 26px; }
+  .form-actions { flex-direction: column-reverse; }
+  .discard, .primary { width: 100%; }
+  .logout span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-sidebar::before,
+  .account-sidebar::after,
+  .page-heading h1,
+  .state,
+  .primary:disabled {
+    animation: none;
+  }
+}
+
+
+
+
+.password-form { gap: 1.1rem; }
+.password-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.2rem;
+}
+/* სავალდებულო ვარსკვლავი */
+.field label b {
+  margin-left: 0.15rem;
+  color: var(--pink);
+}
+.password-form .primary {
+  justify-self: start;
+  margin-top: 0.4rem;
+}
+/* სწორად შევსებული პაროლი */
+.password-form .field input.ng-valid.ng-dirty { border-color: rgba(18, 161, 80, 0.55); }
+
+
+.danger-panel {
+  border-color: rgba(255, 92, 138, 0.35);
+  background:
+    linear-gradient(180deg, rgba(255, 92, 138, 0.05), transparent 40%),
+    var(--white);
+}
+.danger-panel:focus-within,
+.danger-panel:hover {
+  border-color: rgba(255, 92, 138, 0.6);
+  box-shadow: 0 28px 50px -34px rgba(255, 92, 138, 0.55);
+}
+.danger-icon {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--pink), #e11d48);
+  color: var(--white);
+  font-size: 1.15rem;
+  box-shadow: 0 12px 22px -10px rgba(225, 29, 72, 0.7);
+  animation: warn-wiggle 4s ease-in-out infinite;
+}
+
+.warning {
+  margin-bottom: 1.4rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 20px;
+  background: rgba(255, 92, 138, 0.08);
+  border-left: 4px solid var(--pink);
+}
+.warning strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #c42a5a;
+}
+.warning p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.delete-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 20px;
+  border: 1.5px dashed rgba(255, 92, 138, 0.45);
+}
+.delete-row strong { display: block; margin-bottom: 0.2rem; }
+.delete-row p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.delete-button {
+  flex: none;
+  position: relative;
+  height: 3.2rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--pink);
+  background: transparent;
+  font-weight: 700;
+  color: #c42a5a;
+  overflow: hidden;
+  transition: color 0.3s, background 0.3s, border-color 0.3s, transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-out);
+}
+.delete-button:hover:not(:disabled) {
+  background: linear-gradient(120deg, var(--pink), #e11d48);
+  border-color: transparent;
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -14px rgba(225, 29, 72, 0.9);
+}
+.delete-button:active:not(:disabled) { transform: scale(0.96); }
+.delete-button:disabled {
+  opacity: 0.85;
+  background:
+    linear-gradient(110deg, transparent 30%, rgba(255, 92, 138, 0.35) 50%, transparent 70%) 0 0 / 200% 100%,
+    rgba(255, 92, 138, 0.08);
+  animation: loading-bar 1.2s linear infinite;
+}
+
+@keyframes warn-wiggle {
+  0%, 85%, 100% { transform: rotate(0); }
+  89% { transform: rotate(-10deg); }
+  93% { transform: rotate(8deg); }
+  97% { transform: rotate(-4deg); }
+}
+
+@media (max-width: 600px) {
+  .password-row { grid-template-columns: 1fr; }
+  .password-form .primary { justify-self: stretch; width: 100%; }
+  .delete-row { flex-direction: column; align-items: stretch; text-align: left; }
+  .delete-button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .danger-icon,
+  .delete-button:disabled { animation: none; }
+}

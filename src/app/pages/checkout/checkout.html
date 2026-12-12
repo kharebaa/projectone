@@ -1,0 +1,22 @@
+<section class="checkout-page">
+  <h1>შეკვეთის გაფორმება</h1>
+  <p class="subtitle">შეამოწმე კალათის პროდუქტები და დაადასტურე შეკვეთა.</p>
+  @if (loading()) { <p class="state">კალათა იტვირთება...</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (success()) {
+    <div class="success-card"><span>✓</span><h2>შეკვეთა წარმატებით დადასტურდა.</h2><a routerLink="/products">მაღაზიაში დაბრუნება</a></div>
+  } @else if (!loading()) {
+    @if (cart.cartItems().length) {
+      <div class="checkout-layout">
+        <div class="checkout-items">
+          @for (item of cart.cartItems(); track item.id) {
+            <article><img [src]="item.product.imageUrl" [alt]="item.product.name"><div><strong>{{ item.product.name }}</strong><small>{{ item.quantity }} ც. × {{ item.price }} ₾</small></div><b>{{ item.totalPrice }} ₾</b></article>
+          }
+        </div>
+        <aside class="order-summary"><h2>შეკვეთის შეჯამება</h2><p><span>პროდუქტები</span><b>{{ cart.getTotalItems() }}</b></p><p class="total"><span>ჯამი</span><b>{{ cart.getTotalPrice() }} ₾</b></p><button type="button" (click)="placeOrder()" [disabled]="submitting()">{{ submitting() ? 'იგზავნება…' : 'შეკვეთის დადასტურება' }}</button></aside>
+      </div>
+    } @else {
+      <div class="empty"><p>კალათა ცარიელია.</p><a routerLink="/products">პროდუქტების ნახვა</a></div>
+    }
+  }
+</section>

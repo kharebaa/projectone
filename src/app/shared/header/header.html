@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="header-container">
+
+    <a routerLink="/" class="logo">
+      <span class="logo-mark">S</span><span>STEP <b>TECH</b></span>
+    </a> 
+   
+
+    <nav class="navigation">
+      <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">მთავარი</a>
+      <a routerLink="/products" routerLinkActive="active">მაღაზია</a>
+      <a routerLink="/favorites" routerLinkActive="active">რჩეულები</a>
+      <!-- <a routerLink="/orders" routerLinkActive="active">შეკვეთები</a> -->
+    </nav>
+
+    <div class="header-actions">
+      <a routerLink="/cart" class="cart-btn" aria-label="კალათა">
+        <span>♧</span><span class="cart-label">კალათა</span>
+      </a>
+
+      @if (auth.authenticated()) {
+        <a routerLink="/profile" class="profile-link" aria-label="პროფილი">
+          @if (userPhotoUrl()) { <img [src]="userPhotoUrl()" alt="" (error)="clearPhoto()"> }
+          @else { {{ userInitials() }} }
+        </a>
+        <button type="button" class="logout-btn" (click)="logout()">გამოსვლა</button>
+      } @else {
+        <a routerLink="/login" class="login-btn">შესვლა <span>→</span></a>
+      }
+    </div>
+
+  </div>
+</header>

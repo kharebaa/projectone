@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+Georgian:wght@400;600;800&display=swap');
+
+:host {
+  --ink: #0d1230;
+  --ink-soft: #4b5278;
+  --paper: #eaeffd;
+  --white: #ffffff;
+  --cobalt: #3347ff;
+  --violet: #8b5cff;
+  --pink: #ff5c8a;
+  --green: #12a150;
+  --line: rgba(13, 18, 48, 0.1);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  display: block;
+  height: 100%;
+  font-family: 'Noto Sans Georgian', 'Space Grotesk', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:disabled { cursor: not-allowed; }
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition:
+    transform 0.55s var(--ease-out),
+    box-shadow 0.55s var(--ease-out);
+}
+
+/* გრადიენტული ჩარჩო hover-ზე */
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--cobalt), var(--violet), var(--pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-10px);
+  box-shadow: 0 34px 60px -26px rgba(51, 71, 255, 0.45);
+}
+.product-card:hover::before,
+.product-card:focus-within::before { opacity: 1; }
+
+
+.product-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  margin: 0.6rem 0.6rem 0;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #dfe6ff, #f1e9ff);
+  overflow: hidden;
+}
+.image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out), filter 0.5s;
+}
+/* ბზინვარების სხივი */
+.image-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+.product-card:hover .product-image img { transform: scale(1.08) rotate(1deg); }
+.product-card:hover .image-link::after { transform: translateX(120%); }
+
+
+.favorite-toggle {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--ink);
+  box-shadow: 0 8px 18px -10px rgba(13, 18, 48, 0.5);
+  transition: transform 0.5s var(--ease-spring), background 0.3s, color 0.3s;
+}
+.favorite-toggle:hover:not(:disabled) {
+  transform: scale(1.15);
+  background: var(--white);
+  color: var(--pink);
+}
+.favorite-toggle:active:not(:disabled) { transform: scale(0.9); }
+.favorite-toggle:disabled { opacity: 0.6; animation: pulse 1s ease-in-out infinite; }
+
+/* ჩართული გული (aria-label-ის მიხედვით) — აფეთქებისებრი ანიმაცია */
+.favorite-toggle[aria-label='რჩეულებიდან წაშლა'] {
+  background: var(--pink);
+  color: var(--white);
+  box-shadow: 0 10px 22px -8px rgba(255, 92, 138, 0.8);
+  animation: heart-pop 0.6s var(--ease-spring);
+}
+
+
+.stock,
+.out-stock {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.stock { color: var(--green); }
+.out-stock { color: var(--pink); }
+.stock::before,
+.out-stock::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.stock::before { animation: ping-dot 2s ease-out infinite; }
+
+
+.product-details-link {
+  display: block;
+  flex: 1;
+}
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.4rem 0.4rem;
+}
+.brand {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+.product-info h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+.product-card:hover .product-info h3 { color: var(--cobalt); }
+.model {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.rating {
+  align-self: flex-start;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem 1.2rem 1.4rem;
+}
+.price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.add-button {
+  position: relative;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow: hidden;
+  box-shadow: 0 12px 24px -12px rgba(51, 71, 255, 0.6);
+  transition: transform 0.4s var(--ease-spring), background 0.4s, box-shadow 0.4s var(--ease-out);
+}
+.add-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.8s var(--ease-out);
+}
+.add-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--cobalt);
+  box-shadow: 0 18px 30px -14px rgba(51, 71, 255, 0.8);
+}
+.add-button:hover:not(:disabled)::after { left: 130%; }
+.add-button:active:not(:disabled) { transform: scale(0.95); }
+.add-button:disabled {
+  background: var(--paper);
+  color: var(--ink-soft);
+  box-shadow: none;
+  opacity: 0.8;
+}
+
+
+.card-message {
+  display: block;
+  margin: 0 1rem 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(51, 71, 255, 0.08);
+  border-left: 3px solid var(--cobalt);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cobalt);
+  animation: message-in 0.5s var(--ease-spring);
+}
+
+
+@supports (animation-timeline: view()) {
+  .product-card {
+    animation: card-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+
+@keyframes card-reveal {
+  from { opacity: 0; translate: 0 50px; scale: 0.94; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes heart-pop {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes ping-dot {
+  0%   { box-shadow: 0 0 0 0 rgba(18, 161, 80, 0.5); }
+  100% { box-shadow: 0 0 0 8px rgba(18, 161, 80, 0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.9; }
+}
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+@media (max-width: 560px) {
+  .product-card { border-radius: 22px; }
+  .product-image { border-radius: 16px; margin: 0.4rem 0.4rem 0; }
+  .product-info { padding: 0.9rem 1rem 0.3rem; }
+  .product-info h3 { font-size: 1rem; }
+  .product-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.6rem 1rem 1rem;
+  }
+  .price { font-size: 1.3rem; }
+  .add-button { width: 100%; padding: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock::before,
+  .favorite-toggle:disabled { animation: none; }
+}

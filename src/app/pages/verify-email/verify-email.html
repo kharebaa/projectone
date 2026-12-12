@@ -1,0 +1,53 @@
+
+<div class="verify-page">
+  <div class="verify-card">
+
+    <h1>Verify Your Email</h1>
+    <p>Enter the verification code sent to your email.</p>
+
+    <form (ngSubmit)="verify()">
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Verification Code</label>
+        <input
+          type="text"
+          name="code"
+          [(ngModel)]="code"
+          placeholder="Enter verification code"
+          required
+        >
+      </div>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      @if (success()) {
+        <p class="success">{{ success() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Verifying...' : 'Verify Email' }}
+      </button>
+
+    </form>
+
+    <button type="button" class="resend-btn" (click)="resendCode()" [disabled]="resending()">
+      {{ resending() ? 'იგზავნება...' : 'კოდის ხელახლა გაგზავნა' }}
+    </button>
+
+    <a routerLink="/login" class="back-link">Back to Login</a>
+
+  </div>
+</div>

@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+Georgian:wght@400;600;800&display=swap');
+
+:host {
+  --ink: #0d1230;
+  --paper: #eaeffd;
+  --white: #ffffff;
+  --cobalt: #3347ff;
+  --violet: #8b5cff;
+  --pink: #ff5c8a;
+  --on-dark: rgba(234, 239, 253, 0.72);
+  --line-dark: rgba(234, 239, 253, 0.12);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  display: block;
+  font-family: 'Noto Sans Georgian', 'Space Grotesk', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+
+.footer {
+  position: relative;
+  margin: clamp(1rem, 3vw, 2rem);
+  margin-top: 0;
+  border-radius: clamp(28px, 4vw, 44px);
+  background: var(--ink);
+  color: var(--white);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* მოძრავი ფერადი სინათლე ფონზე */
+.footer::before,
+.footer::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  animation: glow 14s ease-in-out infinite alternate;
+}
+.footer::before {
+  width: 36vw;
+  height: 36vw;
+  left: -8vw;
+  top: -14vw;
+  background: radial-gradient(circle, var(--cobalt), transparent 70%);
+}
+.footer::after {
+  width: 30vw;
+  height: 30vw;
+  right: -6vw;
+  bottom: -12vw;
+  background: radial-gradient(circle, var(--pink), transparent 70%);
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+
+.footer-about h2 {
+  margin: 0 0 1rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--white) 20%, #a9b6ff, var(--pink), var(--white) 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 8s linear infinite;
+}
+.footer-about p {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--on-dark);
+}
+
+
+.footer-links h3,
+.footer-contact h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+.footer-links h3::before,
+.footer-contact h3::before {
+  content: '';
+  width: 1.6rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cobalt), var(--pink));
+  transition: width 0.5s var(--ease-out);
+}
+.footer-links:hover h3::before,
+.footer-contact:hover h3::before { width: 2.6rem; }
+
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.footer-links a {
+  position: relative;
+  display: inline-block;
+  padding: 0.3rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--on-dark);
+  transition: color 0.3s, transform 0.5s var(--ease-spring);
+}
+/* ხაზი, რომელიც hover-ზე იშლება */
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cobalt), var(--violet), var(--pink));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+.footer-links a:hover {
+  color: var(--white);
+  transform: translateX(8px);
+}
+.footer-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+.footer-contact p {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--on-dark);
+}
+.footer-contact p:first-of-type {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+
+.footer-bottom {
+  position: relative;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 1.4rem clamp(1.5rem, 5vw, 4rem) 1.8rem;
+  border-top: 1px solid var(--line-dark);
+}
+/* ხაზზე გადამავალი სინათლე */
+.footer-bottom::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 25%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--pink), transparent);
+  animation: scan 7s ease-in-out infinite;
+}
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(234, 239, 253, 0.5);
+}
+
+
+@supports (animation-timeline: view()) {
+  .footer-container > * {
+    animation: footer-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+  .footer-container > :nth-child(2) { animation-range: entry 10% entry 80%; }
+  .footer-container > :nth-child(3) { animation-range: entry 20% entry 90%; }
+}
+
+
+@keyframes glow {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(4vw, 2vw) scale(1.25); }
+}
+@keyframes gradient-shift {
+  to { background-position: 250% 0; }
+}
+@keyframes scan {
+  0%, 100% { left: 0; }
+  50%      { left: 75%; }
+}
+@keyframes footer-rise {
+  from { opacity: 0; translate: 0 40px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-about { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .footer-container { grid-template-columns: 1fr; gap: 2.2rem; }
+  .footer-links a:hover { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer::before,
+  .footer::after,
+  .footer-about h2,
+  .footer-bottom::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,25 @@
+<section class="cart-page">
+  <h1>ჩემი კალათა</h1>
+  @if (loading()) { <p class="state">კალათა იტვირთება...</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (!loading() && cart.cartItems().length === 0) {
+    <div class="empty"><p>კალათა ცარიელია.</p><a routerLink="/products">პროდუქტების ნახვა</a></div>
+  }
+  @if (!loading() && cart.cartItems().length > 0) {
+    <div class="cart-layout">
+      <div class="items">
+        @for (item of cart.cartItems(); track item.id) {
+          <article class="cart-item">
+            <img [src]="item.product.imageUrl" [alt]="item.product.name">
+            <div class="item-info"><h2>{{ item.product.name }}</h2><p>{{ item.price }} ₾ / ცალი</p>
+              <div class="quantity"><button type="button" (click)="change(item.id, item.quantity - 1)" [disabled]="busyIds().includes(item.id)">−</button><span>{{ item.quantity }}</span><button type="button" (click)="change(item.id, item.quantity + 1)" [disabled]="busyIds().includes(item.id) || item.quantity >= item.product.stock">+</button></div>
+            </div>
+            <strong>{{ item.totalPrice }} ₾</strong>
+            <button class="remove" type="button" (click)="remove(item.product.id)" [disabled]="busyIds().includes(item.id)">წაშლა</button>
+          </article>
+        }
+      </div>
+      <aside class="summary"><h2>შეჯამება</h2><p>პროდუქტები <strong>{{ cart.getTotalItems() }}</strong></p><p class="total">ჯამი <strong>{{ cart.getTotalPrice() }} ₾</strong></p><a routerLink="/checkout">შეკვეთის გაფორმება</a></aside>
+    </div>
+  }
+</section>

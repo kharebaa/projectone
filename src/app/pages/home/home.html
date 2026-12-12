@@ -1,0 +1,102 @@
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="hero-kicker"><i></i> STEP TECH <b>///</b> FUTURE, IN YOUR HANDS</span>
+    <h1>ხვალინდელი<br>ტექნოლოგია.<br><em>დღეს შენთან.</em></h1>
+    <p>აღმოაჩინე მოწყობილობები, რომლებიც შენს ყოველდღიურობას ახალ სიჩქარეს აძლევს.</p>
+    <a routerLink="/products" class="hero-cta">აღმოაჩინე კოლექცია <span>↗</span></a>
+    <div class="hero-trust"><span><b>01</b> შერჩეული ტექნიკა</span><span><b>02</b> მარტივი შოპინგი</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-grid"></div>
+    <div class="energy-orbit orbit-one"></div><div class="energy-orbit orbit-two"></div><div class="energy-orbit orbit-three"></div>
+    <div class="energy-core"><div class="core-highlight"></div><span>ST</span><small>TECH / 01</small></div>
+    <div class="hero-tag tag-top"><i></i> NEXT GENERATION <b>01</b></div>
+    <div class="hero-tag tag-side"><b>∞</b><span>EXPLORE<br>WITHOUT LIMITS</span></div>
+    <div class="hero-tag tag-bottom"><span>STEP TECH</span><b>DESIGNED FOR WHAT'S NEXT</b><i>↗</i></div>
+    <span class="art-cross cross-one">✳</span><span class="art-cross cross-two">✳</span>
+  </div>
+</section>
+
+<section class="featured-products" aria-label="პროდუქტის კარუსელი">
+  <div class="section-heading featured-heading">
+    <div class="carousel-controls">
+      <button type="button" aria-label="წინა პროდუქტები" (click)="moveProducts(-1)">←</button>
+      <button type="button" aria-label="შემდეგი პროდუქტები" (click)="moveProducts(1)">→</button>
+    </div>
+  </div>
+
+  @if (productsLoading()) {
+    <p class="category-message">პროდუქტები იტვირთება...</p>
+  } @else if (products().length) {
+    @for (product of products(); track product.id; let index = $index) {
+    @if (activeProductIndex() === index) {
+    <article class="featured-slide" aria-live="polite">
+      <a class="featured-slide-image" [routerLink]="['/products', product.id]" [attr.aria-label]="product.name">
+        <img [src]="product.imageUrl" [alt]="product.name">
+      </a>
+      <div class="featured-slide-info">
+        <span class="featured-slide-kicker">{{ product.category.name }} <i></i> {{ product.brand }}</span>
+        <h3>{{ product.name }}</h3>
+        <p class="featured-slide-model">{{ product.model }}</p>
+        @if (product.description) { <p class="featured-slide-description">{{ product.description }}</p> }
+        <div class="featured-slide-meta">
+          <strong>{{ product.price | number:'1.0-2' }} ₾</strong>
+          <span>★ {{ product.rating | number:'1.1-1' }}</span>
+        </div>
+        <a class="featured-slide-link" [routerLink]="['/products', product.id]">დეტალების ნახვა <span>↗</span></a>
+      </div>
+    </article>
+    }
+    }
+    <div class="carousel-pagination" aria-label="აირჩიე პროდუქტი">
+      @for (item of products(); track item.id; let index = $index) {
+        <button type="button" [class.active]="activeProductIndex() === index" [attr.aria-label]="'პროდუქტი ' + (index + 1)" [attr.aria-current]="activeProductIndex() === index ? 'true' : null" (click)="showProduct(index)"></button>
+      }
+    </div>
+  }
+</section>
+
+<!-- SHOP BY CATEGORY -->
+<section class="shop-categories">
+
+  <div class="section-heading">
+    <span>/// აღმოაჩინე</span>
+    <h2>შეარჩიე შენი სამყარო</h2>
+    <p>სასურველ ტექნიკამდე მხოლოდ ერთი ნაბიჯია</p>
+  </div>
+
+  @if (loading()) {
+    <p class="category-message">კატეგორიები იტვირთება...</p>
+  }
+
+  @if (!loading()) {
+    <div class="category-grid">
+
+      @for (category of categories(); track category.id) {
+
+        <a
+          class="category-card"
+          routerLink="/products"
+          [queryParams]="{ categoryId: category.id }">
+
+          <div class="category-image">
+            <img
+              [src]="category.imageUrl"
+              [alt]="category.name"
+            />
+          </div>
+
+          <div class="category-info">
+            <h3>{{ category.name }}</h3>
+            <span>კატეგორიის ნახვა <b>↗</b></span>
+          </div>
+
+        </a>
+
+      }
+
+    </div>
+  }
+
+</section>

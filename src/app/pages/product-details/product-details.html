@@ -1,0 +1,158 @@
+<div class="details-page">
+  @if (loading()) {
+    <p class="message">პროდუქტი იტვირთება...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+    <a routerLink="/products" class="back-btn">პროდუქტებში დაბრუნება</a>
+  }
+
+  @if (!loading() && product(); as p) {
+    <a routerLink="/products" class="back-link">← პროდუქტებში დაბრუნება</a>
+
+    <div class="details-container">
+      <div class="product-gallery">
+        <div class="details-image"><img [src]="selectedProductImage() || p.imageUrl" [alt]="p.name"></div>
+        @if (productImages(p).length > 1) {
+          <div class="product-thumbnails" role="group" aria-label="პროდუქტის ფოტოები">
+            @for (photo of productImages(p); track photo; let index = $index) {
+              <button type="button" class="product-thumbnail" [class.active]="(selectedProductImage() || p.imageUrl) === photo" [attr.aria-label]="'პროდუქტის ფოტო ' + (index + 1)" [attr.aria-pressed]="(selectedProductImage() || p.imageUrl) === photo" (click)="selectedProductImage.set(photo)">
+                <img [src]="photo" [alt]="p.name + ' — ფოტო ' + (index + 1)" loading="lazy">
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <div class="details-info">
+        <div class="product-kicker"><span>{{ p.category.name }}</span><i></i><span>{{ p.brand }}</span></div>
+        <h1>{{ p.name }}</h1>
+        <p class="model">მოდელი: {{ p.model }}</p>
+        <div class="rating"><span class="rating-stars">★</span> {{ p.rating | roundRating }} / 5 <span class="review-count">({{ reviewCount(p) }} შეფასება)</span></div>
+        <h2 class="price">{{ p.price | number:'1.0-2' }} ₾</h2>
+        @if (p.stock > 0) {
+          <span class="stock">✓ მარაგშია · {{ p.stock }} ცალი</span>
+        } @else {
+          <span class="out-stock">ამჟამად მარაგში არ არის</span>
+        }
+
+        <div class="quick-description">
+          @if (p.description) {
+            <p>{{ p.description }}</p>
+          } @else {
+            <p><strong>{{ p.name }}</strong> — {{ p.brand }}-ის პროდუქტი <strong>{{ p.category.name }}</strong> კატეგორიიდან. ქვემოთ ნახავ API-დან მოწოდებულ ტექნიკურ მახასიათებლებს, მარაგსა და შეფასებებს.</p>
+           
+          }
+        </div>
+
+        <div class="purchase-actions">
+          <button (click)="addToCart(p)" [disabled]="p.stock <= 0 || addingToCart()">
+            {{ addingToCart() ? 'ემატება...' : 'კალათაში დამატება' }}
+          </button>
+        </div>
+        @if (cartMessage()) { <p class="cart-message" role="status">{{ cartMessage() }}</p> }
+      </div>
+    </div>
+
+    <section class="product-information" aria-label="პროდუქტის დეტალური ინფორმაცია">
+      <nav class="details-tabs" aria-label="პროდუქტის ინფორმაცია">
+        <button type="button" [class.active]="activeTab() === 'description'" (click)="selectTab('description')">აღწერა</button>
+        <button type="button" [class.active]="activeTab() === 'specifications'" (click)="selectTab('specifications')">მახასიათებლები</button>
+        <button type="button" [class.active]="activeTab() === 'reviews'" (click)="selectTab('reviews')">შეფასებები ({{ reviewCount(p) }})</button>
+      </nav>
+
+      @if (activeTab() === 'description') {
+        <article class="information-panel description-panel">
+          <span class="section-eyebrow">პროდუქტის დეტალები</span>
+          <h2>პროდუქტის აღწერა</h2>
+          @if (p.description) {
+            <p class="description-copy">{{ p.description }}</p>
+          } @else {
+            <p class="description-copy"><strong>{{ p.name }}</strong> არის {{ p.brand }}-ის პროდუქტი, მოდელი <strong>{{ p.model }}</strong>. იგი განეკუთვნება {{ p.category.name }} კატეგორიას და ამჟამად ხელმისაწვდომია {{ p.stock }} ცალი. პროდუქტის ფასი არის {{ p.price | number:'1.0-2' }} ₾, მომხმარებელთა საშუალო შეფასება კი {{ p.rating | roundRating }} / 5.</p>
+            
+          }
+        </article>
+      }
+
+      @if (activeTab() === 'specifications') {
+        <article class="information-panel">
+          <span class="section-eyebrow">ტექნიკური ინფორმაცია</span>
+          <h2>მახასიათებლები</h2>
+          @if (specifications(p).length) {
+            <dl class="specification-list">
+              @for (spec of specifications(p); track $index) {
+                <div class="specification-row"><dt>{{ spec.name || spec.label || spec.key || 'მახასიათებელი' }}</dt><dd>{{ spec.value }}</dd></div>
+              }
+            </dl>
+          } @else {
+            <dl class="specification-list">
+              <div class="specification-row"><dt>ბრენდი</dt><dd>{{ p.brand }}</dd></div>
+              <div class="specification-row"><dt>მოდელი</dt><dd>{{ p.model }}</dd></div>
+              <div class="specification-row"><dt>კატეგორია</dt><dd>{{ p.category.name }}</dd></div>
+              <div class="specification-row"><dt>ფასი</dt><dd>{{ p.price | number:'1.0-2' }} ₾</dd></div>
+              <div class="specification-row"><dt>მარაგი</dt><dd>{{ p.stock }} ცალი</dd></div>
+              <div class="specification-row"><dt>რეიტინგი</dt><dd>{{ p.rating | roundRating }} / 5</dd></div>
+            </dl>
+           
+          }
+        </article>
+      }
+
+      @if (activeTab() === 'reviews') {
+        <article class="information-panel reviews-panel">
+          <span class="section-eyebrow">მომხმარებლების შეფასებები</span>
+          <h2>შეფასებები</h2>
+          @if (!isAuthenticated()) {
+            <div class="review-login-prompt">შეფასების დასაწერად გთხოვთ <button type="button" class="review-login-link" (click)="loginToReview()">შესვლა</button>.</div>
+          } @else {
+            <form class="review-form" (submit)="$event.preventDefault(); submitReview()">
+              <label>{{ editingReviewId() === null ? 'შეაფასე პროდუქტი' : 'შეცვალე შენი შეფასება' }}</label>
+              <div class="review-rating-picker" role="group" aria-label="შეფასება 1-დან 5 ვარსკვლავამდე">
+                @for (rating of [1, 2, 3, 4, 5]; track rating) {
+                  <button type="button" [class.selected]="rating <= selectedReviewRating()" [attr.aria-pressed]="selectedReviewRating() === rating" [attr.aria-label]="rating + ' ვარსკვლავი'" (click)="selectedReviewRating.set(rating)">★</button>
+                }
+              </div>
+              <button type="submit" class="submit-review-button" [disabled]="selectedReviewRating() === 0 || submittingReview()">{{ submittingReview() ? 'იგზავნება...' : editingReviewId() === null ? 'შეფასების დამატება' : 'შეფასების შენახვა' }}</button>
+              @if (editingReviewId() !== null) { <button type="button" class="cancel-review-edit" (click)="cancelReviewEdit()">გაუქმება</button> }
+            </form>
+          }
+          @if (reviewSubmitMessage()) { <p class="review-state" role="status">{{ reviewSubmitMessage() }}</p> }
+          @if (reviewsLoading()) { <p class="review-state" role="status">შეფასებები იტვირთება...</p> }
+          @if (reviewsError()) { <p class="review-state review-error" role="alert">{{ reviewsError() }} <button type="button" (click)="loadReviews(reviewPageNumber())">ხელახლა ცდა</button></p> }
+          @if (!reviewsLoading() && reviewsPage(); as page) {
+            <div class="review-overview">
+              <div class="review-score"><strong>{{ averageRating(p) | roundRating }}</strong><span class="review-stars">★★★★★</span><span>სულ {{ page.totalCount }} შეფასება</span></div>
+              <div class="rating-breakdown" aria-label="შეფასებების განაწილება">
+                @for (rating of [5, 4, 3, 2, 1]; track rating) {
+                  <div class="rating-breakdown-row"><span>{{ rating }} ★</span><span class="rating-track"><span [style.width.%]="page.totalCount ? ratingCount(rating) / page.totalCount * 100 : 0"></span></span><span>{{ ratingCount(rating) }}</span></div>
+                }
+              </div>
+            </div>
+          }
+          @if (!reviewsLoading() && reviews().length) {
+            <div class="review-list">
+              @for (review of reviews(); track review.id) {
+                <article class="review-card">
+                  <div class="review-card-heading"><div class="review-author">@if (reviewAvatar(review); as avatar) { <img [src]="avatar" alt="" loading="lazy"> } @else { <span class="review-avatar">{{ reviewAuthor(review).charAt(0).toUpperCase() }}</span> }<div><strong>{{ reviewAuthor(review) }}</strong>@if (review.createdAt) { <time>{{ reviewDate(review.createdAt) }}</time> }</div></div><span class="review-stars" [attr.aria-label]="review.rating + ' ვარსკვლავი'">{{ '★'.repeat(review.rating) }}<span>{{ '★'.repeat(5-review.rating) }}</span></span></div>
+                  @if (review.comment) { <p>{{ review.comment }}</p> } @else {  }
+                  @if (canEditReview(review)) { <div class="own-review-actions"><button class="edit-review-button" type="button" (click)="editReview(review)">შეფასების შეცვლა</button><button class="delete-review-button" type="button" [disabled]="deletingReviewId() === review.id" (click)="deleteReview(review)">{{ deletingReviewId() === review.id ? 'იშლება...' : 'შეფასების წაშლა' }}</button></div> }
+                </article>
+              }
+            </div>
+            @if (reviewsPage(); as page) {
+              @if (page.totalPages > 1) {
+                <nav class="review-pagination" aria-label="შეფასებების გვერდები">
+                  <button type="button" [disabled]="reviewPageNumber() <= 1 || reviewsLoading()" (click)="loadReviews(reviewPageNumber() - 1)">← წინა</button>
+                  <span>{{ reviewPageNumber() }} / {{ page.totalPages }}</span>
+                  <button type="button" [disabled]="reviewPageNumber() >= page.totalPages || reviewsLoading()" (click)="loadReviews(reviewPageNumber() + 1)">შემდეგი →</button>
+                </nav>
+              }
+            }
+          } @else if (!reviewsLoading() && !reviewsError() && reviewsPage()) {
+            <div class="empty-reviews">ჯერ შეფასებები არ არის.</div>
+          }
+        </article>
+      }
+    </section>
+  }
+</div>

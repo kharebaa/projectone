@@ -1,0 +1,51 @@
+<section class="account-page">
+  <aside class="account-sidebar">
+    <div class="account-summary">
+      @if (pictureUrl) { <img class="avatar-image" [src]="pictureUrl" alt="პროფილის სურათი"> } @else { <div class="avatar">{{ initials }}</div> }
+      <strong>{{ displayName }}</strong><small>{{ email }}</small>
+    </div>
+    <nav>
+      <a routerLink="/profile" class="active">👤 <span>ჩემი პროფილი</span></a>
+      <a routerLink="/cart">👜 <span>კალათა</span></a>
+      <a routerLink="/favorites">♡ <span>რჩეულები</span></a>
+      <a routerLink="/settings">⚙ <span>პარამეტრები</span></a>
+    </nav>
+    <button class="logout" type="button" (click)="logout()">↪ <span>გამოსვლა</span></button>
+  </aside>
+
+  <main class="profile-content">
+    <header class="page-heading"><h1>ჩემი პროფილი</h1><p>მართე შენი პირადი ინფორმაცია და პარამეტრები</p></header>
+    @if (loading()) { <p class="state">პროფილი იტვირთება...</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (success()) { <p class="success" role="status">{{ success() }}</p> }
+    @if (!loading()) {
+      <form (ngSubmit)="save()">
+        <section class="panel">
+          <div class="panel-heading"><span class="green-icon">▧</span><h2>პროფილის სურათი</h2></div>
+          <div class="photo-row">
+            @if (pictureUrl) { <img [src]="pictureUrl" alt="პროფილის სურათის გადახედვა"> } @else { <div class="photo-placeholder">{{ initials }}</div> }
+            <div class="field photo-field"><strong>დაამატე შენი ფოტო</strong><small>შეიყვანე პროფილის სურათის URL</small><input id="pictureUrl" type="url" name="pictureUrl" [(ngModel)]="pictureUrl" placeholder="https://..."></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><span class="green-icon">♙</span><h2>პირადი ინფორმაცია</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="firstName">სახელი *</label><input id="firstName" name="firstName" [(ngModel)]="firstName" autocomplete="given-name" required></div>
+            <div class="field"><label for="lastName">გვარი *</label><input id="lastName" name="lastName" [(ngModel)]="lastName" autocomplete="family-name" required></div>
+            <div class="field full"><label for="email">ელფოსტა</label><input id="email" type="email" name="email" [(ngModel)]="email" readonly></div>
+            <div class="field"><label for="dateOfBirth">დაბადების თარიღი</label><input id="dateOfBirth" type="date" name="dateOfBirth" [(ngModel)]="dateOfBirth"></div>
+            <div class="field"><label for="phoneNumber">ტელეფონი</label><input id="phoneNumber" type="tel" name="phoneNumber" [(ngModel)]="phoneNumber" autocomplete="tel"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><span class="green-icon">⌖</span><h2>მისამართი</h2></div>
+          <div class="address-field field"><label for="address">ქუჩის მისამართი</label><input id="address" name="address" [(ngModel)]="address" autocomplete="street-address" placeholder="შეიყვანე მისამართი"></div>
+        </section>
+
+        <div class="form-actions"><button class="discard" type="button" (click)="discardChanges()">ცვლილებების გაუქმება</button><button class="primary" type="submit" [disabled]="saving()">{{ saving() ? 'ინახება...' : '✓ ცვლილებების შენახვა' }}</button></div>
+      </form>
+    }
+  </main>
+</section>

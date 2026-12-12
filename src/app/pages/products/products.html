@@ -1,0 +1,63 @@
+<section class="products-section">
+  <header class="products-heading"><span class="eyebrow">STEP TECH · SHOP</span><h1>აღმოაჩინე კოლექცია</h1><p>შეარჩიე შენი შემდეგი საყვარელი მოწყობილობა</p></header>
+  @if (loading()) { <p class="message">პროდუქტები იტვირთება...</p> }
+  @if (error()) { <p class="error">{{ error() }}</p> }
+
+  @if (!loading() && !error()) {
+    <div class="catalog-layout">
+      <aside class="filters-panel">
+        <div class="filter-title"><div><h2>ფილტრები</h2><span>მონიშნე სასურველი</span></div><span class="filter-icon">☷</span></div>
+
+        <section class="filter-group">
+          <h3>კატეგორია</h3>
+          <button class="category-option" [class.selected]="selectedCategoryId() === null" (click)="selectCategory(null)"><span class="radio"></span><span>ყველა პროდუქტი</span><small>{{ allProducts().length }}</small></button>
+          @for (category of categories(); track category.id) {
+            <button class="category-option" [class.selected]="selectedCategoryId() === category.id" (click)="selectCategory(category.id)"><span class="radio"></span><span>{{ category.name }}</span></button>
+          }
+        </section>
+
+        <section class="filter-group rating-filter">
+          <h3><span>★</span> მინიმალური რეიტინგი</h3>
+          @for (rating of [4, 3, 2, 1]; track rating) {
+            <button class="rating-option" [class.selected]="minimumRating() === rating" (click)="setMinimumRating(minimumRating() === rating ? null : rating)">
+              <span class="stars"><b>{{ '★'.repeat(rating) }}</b>{{ '★'.repeat(5-rating) }}</span><span>{{ rating }} და მეტი</span>
+            </button>
+          }
+        </section>
+
+        <section class="filter-group price-filter">
+          <h3>ფასის დიაპაზონი</h3>
+          <div class="price-inputs"><label>მინ.<input #minPriceInput type="number" min="0" placeholder="0 ₾" [value]="minPrice() ?? ''" (input)="onPriceChange('min', minPriceInput.value)"></label><span class="price-dash">—</span><label>მაქს.<input #maxPriceInput type="number" min="0" placeholder="9999 ₾" [value]="maxPrice() ?? ''" (input)="onPriceChange('max', maxPriceInput.value)"></label></div>
+        </section>
+
+        <section class="filter-group brand-filter">
+          <h3>ბრენდი</h3>
+          <input type="search" placeholder="მოძებნე ბრენდი..." [value]="brandSearch()" (input)="onBrandSearch($any($event.target).value)">
+          @if (brandSearch()) { <small>{{ matchingBrandCount() }} ბრენდი მოიძებნა</small> }
+        </section>
+
+        <section class="filter-group availability-filter">
+          <h3>ხელმისაწვდომობა</h3>
+          <label class="stock-option"><input type="checkbox" [checked]="inStockOnly()" (change)="onStockToggle($any($event.target).checked)"><span>მხოლოდ მარაგში</span></label>
+        </section>
+
+        <button class="clear-filters" type="button" (click)="clearFilters()"><span>↻</span> ფილტრების გასუფთავება</button>
+      </aside>
+
+      <div class="catalog-results">
+        <div class="catalog-toolbar">
+          <div class="search-box"><input type="text" placeholder="პროდუქტის ძიება..." #searchInput [value]="searchText()" (input)="onSearch(searchInput.value)"><span>⌕</span></div>
+          <label class="sort-box"><span>დალაგება</span><select [value]="sortOption()" (change)="onSort($any($event.target).value)"><option value="default">ნაგულისხმევი</option><option value="lowToHigh">ფასი: ზრდადობით</option><option value="highToLow">ფასი: კლებადობით</option><option value="name">სახელი: ა-ჰ</option><option value="rating">რეიტინგი</option></select></label>
+        </div>
+        <div class="results-summary"><strong>{{ filteredProducts().length }} პროდუქტი</strong><span>შენი არჩევანის მიხედვით</span></div>
+        <div class="products-grid">
+          @for (product of products(); track product.id) { <app-product-card [product]="product" /> }
+          @if (products().length === 0) { <div class="no-results"><span>⌕</span><h2>პროდუქტები ვერ მოიძებნა</h2><p>შეცვალე ფილტრები ან გაასუფთავე არჩევანი.</p><button type="button" (click)="clearFilters()">ფილტრების გასუფთავება</button></div> }
+        </div>
+        @if (totalPages() > 1) {
+          <div class="pagination"><button class="page-btn" [disabled]="currentPage() === 1" (click)="changePage(currentPage()-1)">←</button>@for (page of [].constructor(totalPages()); track $index) { <button class="page-btn" [class.active]="currentPage() === $index+1" (click)="changePage($index+1)">{{ $index+1 }}</button> }<button class="page-btn" [disabled]="currentPage() === totalPages()" (click)="changePage(currentPage()+1)">→</button></div>
+        }
+      </div>
+    </div>
+  }
+</section>
