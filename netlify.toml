@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  # Angular's application builder (@angular/build:application) writes the
+  # browser bundle to dist/<project-name>/browser when no outputPath is set.
+  publish = "dist/projectone/browser"
+
+# Single-page app fallback so client-side routes (e.g. /products/1, /cart)
+# load index.html instead of returning 404 on refresh or direct visits.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
