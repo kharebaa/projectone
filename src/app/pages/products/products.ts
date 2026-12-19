@@ -59,7 +59,6 @@ export class Products implements OnInit {
       }
     });
 
-    // URL-იდან კატეგორიის ID-ის მიღება
     this.route.queryParamMap.subscribe(params => {
       const id = params.get('categoryId');
 
@@ -75,7 +74,6 @@ export class Products implements OnInit {
     });
   }
 
-  // ყველა პროდუქტის ჩატვირთვა
   loadAllProducts(): void {
     this.loading.set(true);
     this.error.set('');
@@ -98,19 +96,18 @@ export class Products implements OnInit {
     });
   }
 
-  // კატეგორიის არჩევა
   selectCategory(categoryId: number | null): void {
     this.selectedCategoryId.set(categoryId);
     this.applyFilters();
   }
 
-  // ძიება
+
   onSearch(value: string): void {
     this.searchText.set(value);
     this.applyFilters();
   }
 
-  // დალაგების არჩევა
+
   onSort(value: string): void {
     this.sortOption.set(value);
     this.applyFilters();
@@ -139,7 +136,7 @@ export class Products implements OnInit {
     this.applyFilters();
   }
 
-  // ფილტრაცია და დალაგება
+
   applyFilters(): void {
     let result = [...this.allProducts()];
 
@@ -163,7 +160,6 @@ export class Products implements OnInit {
 
     if (this.inStockOnly()) result = result.filter(product => product.stock > 0);
 
-    // სახელით ძიება
     const search = this.searchText().trim().toLowerCase();
 
     if (search) {
@@ -172,7 +168,7 @@ export class Products implements OnInit {
       );
     }
 
-    // ფასისა და სახელის მიხედვით დალაგება
+
     const sort = this.sortOption();
 
     if (sort === 'lowToHigh') {
@@ -202,7 +198,7 @@ export class Products implements OnInit {
     this.updateProducts();
   }
 
-  // მიმდინარე გვერდის პროდუქტები
+
   updateProducts(): void {
     const start = (this.currentPage() - 1) * 12;
 
@@ -211,7 +207,7 @@ export class Products implements OnInit {
     );
   }
 
-  // გვერდების გადართვა
+
   changePage(page: number): void {
     if (page < 1 || page > this.totalPages()) {
       return;
