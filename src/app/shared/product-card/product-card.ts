@@ -20,38 +20,73 @@ export class ProductCard {
   private cart = inject(CartService);
   private router = inject(Router);
   private favorites = inject(FavoritesService);
+
   @Input({ required: true }) product!: Product;
+
+  // ღილაკების გამოჩენის კონტროლი
+  @Input() showAddToCart = true;
+  @Input() showFavorite = true;
+
   adding = signal(false);
   message = signal('');
   favoriteBusy = signal(false);
 
   toggleFavorite(): void {
     if (!this.auth.isAuthenticated()) {
-      this.router.navigate(['/login'], { queryParams: { returnUrl: '/favorites' } });
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: '/favorites' }
+      });
       return;
     }
+
     this.favoriteBusy.set(true);
+
     const request = this.product.isFavorite
       ? this.favorites.remove(this.product.id)
       : this.favorites.add(this.product.id);
+
     request.subscribe({
-      next: () => { this.product = { ...this.product, isFavorite: !this.product.isFavorite }; this.favoriteBusy.set(false); },
-      error: () => this.favoriteBusy.set(false)
+      next: () => {
+        this.product = {
+          ...this.product,
+          isFavorite: !this.product.isFavorite
+        };
+
+        this.favoriteBusy.set(false);
+      },
+      error: () => {
+        this.favoriteBusy.set(false);
+      }
     });
   }
 
   addToCart(): void {
     this.message.set('');
+
     if (!this.auth.isAuthenticated()) {
       this.router.navigate(['/login'], {
-        queryParams: { returnUrl: '/cart', addToCart: this.product.id }
+        queryParams: {
+          returnUrl: '/cart',
+          addToCart: this.product.id
+        }
       });
       return;
     }
+
     this.adding.set(true);
+
     this.cart.addToCart(this.product.id).subscribe({
-      next: () => { this.adding.set(false); this.message.set('კალათაში დაემატა'); },
-      error: err => { this.adding.set(false); this.message.set(err.error?.detail || 'კალათაში დამატება ვერ მოხერხდა.'); }
+      next: () => {
+        this.adding.set(false);
+        this.message.set('კალათაში დაემატა');
+      },
+      error: err => {
+        this.adding.set(false);
+        this.message.set(
+          err.error?.detail ||
+          'კალათაში დამატება ვერ მოხერხდა.'
+        );
+      }
     });
   }
 }

@@ -1,0 +1,44 @@
+
+<div class="account-layout">
+
+  <aside class="account-sidebar">
+
+    <!-- აქ გადაიტანე შენი არსებული მარცხენა მენიუს HTML -->
+
+    <nav class="account-navigation">
+
+      <a routerLink="/profile"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        ჩემი პროფილი
+      </a>
+
+      <a routerLink="/cart"
+         routerLinkActive="active">
+        კალათა
+      </a>
+
+      <a routerLink="/favorites"
+         routerLinkActive="active">
+        რჩეულები
+      </a>
+
+      <a routerLink="/settings"
+         routerLinkActive="active">
+        პარამეტრები
+      </a>
+
+      <a routerLink="/orders"
+         routerLinkActive="active">
+        შეკვეთები
+      </a>
+
+    </nav>
+
+  </aside>
+
+  <main class="account-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

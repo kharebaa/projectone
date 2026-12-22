@@ -1,7 +1,73 @@
+
 <section class="favorites-page">
+
   <h1>რჩეულები</h1>
-  @if (loading()) { <p>იტვირთება...</p> }
-  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-  @if (!loading() && !error() && products().length === 0) { <div class="empty"><p>რჩეულებში პროდუქტები ჯერ არ არის.</p><a routerLink="/products">პროდუქტების ნახვა</a></div> }
-  @if (products().length > 0) { <div class="favorites-grid">@for (product of products(); track product.id) { <div class="favorite-item"><app-product-card [product]="product" /><button class="remove-favorite" type="button" (click)="remove(product.id)" [disabled]="removingIds().includes(product.id)">{{ removingIds().includes(product.id) ? 'იშლება...' : '♡ რჩეულებიდან წაშლა' }}</button></div> }</div> }
+
+  @if (loading()) {
+    <p class="state">რჩეულები იტვირთება...</p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (success()) {
+    <p class="success" role="status">{{ success() }}</p>
+  }
+
+  @if (!loading() && products().length === 0) {
+    <div class="empty">
+      <p>რჩეულებში პროდუქტები ჯერ არ არის.</p>
+      <a routerLink="/products">პროდუქტების ნახვა</a>
+    </div>
+  }
+
+  @if (!loading() && products().length > 0) {
+    <div class="favorites-grid">
+
+      @for (product of products(); track product.id) {
+        <div class="favorite-item">
+
+          <app-product-card
+            [product]="product"
+            [showAddToCart]="false"
+            [showFavorite]="false"
+          />
+
+          <div class="favorite-actions">
+
+            <button
+              class="move-to-cart"
+              type="button"
+              (click)="moveToCart(product.id)"
+              [disabled]="movingIds().includes(product.id) || removingIds().includes(product.id)"
+            >
+              @if (movingIds().includes(product.id)) {
+                კალათაში გადადის...
+              } @else {
+                🛒 კალათაში დამატება
+              }
+            </button>
+
+            <button
+              class="remove-favorite"
+              type="button"
+              (click)="remove(product.id)"
+              [disabled]="removingIds().includes(product.id) || movingIds().includes(product.id)"
+            >
+              @if (removingIds().includes(product.id)) {
+                იშლება...
+              } @else {
+                ♡ რჩეულებიდან წაშლა
+              }
+            </button>
+
+          </div>
+
+        </div>
+      }
+
+    </div>
+  }
+
 </section>

@@ -1,214 +1,268 @@
 
 :host {
-  --ink: #0d1230;
-  --ink-soft: #4b5278;
-  --paper: #eaeffd;
-  --white: #ffffff;
-  --cobalt: #3347ff;
-  --violet: #8b5cff;
-  --pink: #ff5c8a;
-  --line: rgba(13, 18, 48, 0.1);
-
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bg: #080914;
+  --panel: rgba(19, 21, 43, 0.78);
+  --border: rgba(151, 143, 255, 0.17);
+  --text: #f5f4ff;
+  --muted: #9294b5;
+  --purple: #8875ff;
+  --blue: #536bff;
 
   display: block;
-  font-family: 'Noto Sans Georgian', 'Space Grotesk', system-ui, sans-serif;
-  color: var(--ink);
+  min-height: 100%;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-a { color: inherit; text-decoration: none; }
-
-:focus-visible {
-  outline: 3px solid var(--cobalt);
-  outline-offset: 3px;
-  border-radius: 14px;
-}
 .orders-page {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: calc(100vh - 6rem);
-  padding: clamp(1.5rem, 5vw, 4rem) 1.25rem;
-  overflow: hidden;
   isolation: isolate;
-}
-.orders-page::before,
-.orders-page::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.orders-page::before {
-  width: min(120vw, 860px);
-  margin: calc(min(120vw, 860px) / -2) 0 0 calc(min(120vw, 860px) / -2);
-  border: 1.5px dashed rgba(139, 92, 255, 0.35);
-  animation: spin 50s linear infinite;
-}
-.orders-page::after {
-  width: min(90vw, 620px);
-  margin: calc(min(90vw, 620px) / -2) 0 0 calc(min(90vw, 620px) / -2);
-  border: 1.5px solid rgba(51, 71, 255, 0.2);
-  box-shadow: 0 0 120px 20px rgba(139, 92, 255, 0.18) inset;
-  animation: spin 32s linear infinite reverse;
-}
-.orders-card {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-  width: 100%;
-  max-width: 560px;
-  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
-  border-radius: 36px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 40px 80px -40px rgba(51, 71, 255, 0.5),
-    0 12px 30px -18px rgba(13, 18, 48, 0.25);
-  text-align: center;
-  animation: card-in 0.9s var(--ease-out) backwards;
-}
-.orders-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 3px;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(90deg, var(--cobalt), var(--violet), var(--pink), var(--cobalt));
-  background-size: 250% 100%;
-  animation: gradient-shift 5s linear infinite;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(91, 70, 220, 0.17), transparent 48%),
+    radial-gradient(ellipse at 10% 90%, rgba(49, 75, 210, 0.12), transparent 40%),
+    var(--bg);
 }
 
-/* შიგთავსის თანმიმდევრული გამოჩენა */
-.orders-card > * { animation: rise 0.7s var(--ease-out) backwards; }
-.orders-card > :nth-child(1) { animation-delay: 0.2s; }
-.orders-card > :nth-child(2) { animation-delay: 0.3s; }
-.orders-card > :nth-child(3) { animation-delay: 0.4s; }
-.orders-card > :nth-child(4) { animation-delay: 0.5s; }
-.orders-icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 25%, #9fb0ff, transparent 55%),
-    linear-gradient(145deg, var(--cobalt), var(--violet));
-  color: var(--white);
-  font-size: 2.4rem;
-  line-height: 1;
-  text-shadow: 0 4px 14px rgba(13, 18, 48, 0.35);
-  box-shadow:
-    inset -6px -8px 16px rgba(13, 18, 48, 0.3),
-    0 20px 40px -14px rgba(51, 71, 255, 0.7);
-  animation: rise 0.7s var(--ease-out) 0.2s backwards, float 4.5s ease-in-out 0.9s infinite;
-}
-/* გამავალი რგოლი */
-.orders-icon::after {
-  content: '';
+/* Background glow */
+.orders-page::before,
+.orders-page::after {
+  content: "";
   position: absolute;
-  inset: 0;
+  z-index: -1;
   border-radius: 50%;
-  border: 2px solid var(--violet);
-  animation: ripple 2.8s ease-out infinite;
+  pointer-events: none;
+  filter: blur(85px);
 }
-.orders-card h1 {
-  margin: 0.4rem 0 0;
-  font-size: clamp(1.9rem, 5vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  background: linear-gradient(100deg, var(--ink) 40%, var(--cobalt), var(--violet), var(--ink) 90%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: rise 0.7s var(--ease-out) 0.3s backwards, gradient-shift 9s linear 1s infinite;
+
+.orders-page::before {
+  width: 300px;
+  height: 300px;
+  top: 5%;
+  left: 8%;
+  background: rgba(111, 77, 255, 0.13);
 }
-.orders-card p {
-  max-width: 44ch;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--ink-soft);
+
+.orders-page::after {
+  width: 350px;
+  height: 350px;
+  right: 5%;
+  bottom: 0;
+  background: rgba(55, 91, 255, 0.12);
 }
-.orders-card a {
+
+/* Main card */
+.orders-card {
   position: relative;
-  display: inline-block;
-  margin-top: 0.8rem;
-  padding: 1rem 2rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--white);
-  font-weight: 600;
+  width: 100%;
+  max-width: 620px;
+  padding: 65px 55px;
+  text-align: center;
   overflow: hidden;
-  box-shadow: 0 14px 28px -14px rgba(51, 71, 255, 0.6);
-  transition: transform 0.4s var(--ease-spring), background 0.4s, box-shadow 0.4s var(--ease-out);
+
+  background:
+    linear-gradient(145deg, rgba(30, 31, 65, 0.88), rgba(12, 14, 34, 0.94));
+
+  border: 1px solid var(--border);
+  border-radius: 28px;
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(22px);
+  animation: ordersAppear 0.8s cubic-bezier(.2, .8, .2, 1) both;
 }
-.orders-card a::after {
-  content: '';
+
+.orders-card::before {
+  content: "";
   position: absolute;
   top: 0;
-  bottom: 0;
-  left: -60%;
-  width: 40%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.8s var(--ease-out);
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(160, 139, 255, 0.9),
+    transparent
+  );
 }
+
+.orders-card::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  top: -150px;
+  right: -100px;
+  border-radius: 50%;
+  background: rgba(123, 93, 255, 0.13);
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+/* Icon */
+.orders-icon {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+
+  font-size: 39px;
+  color: #c1b5ff;
+
+  background: linear-gradient(
+    145deg,
+    rgba(137, 112, 255, 0.22),
+    rgba(72, 91, 255, 0.12)
+  );
+
+  border: 1px solid rgba(157, 139, 255, 0.3);
+  border-radius: 25px;
+
+  box-shadow:
+    0 12px 35px rgba(102, 76, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+/* Heading */
+.orders-card h1 {
+  margin: 0 0 20px;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+
+  color: transparent;
+  background: linear-gradient(110deg, #ffffff 10%, #c5baff 55%, #8195ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* Description */
+.orders-card p {
+  max-width: 465px;
+  margin: 0 auto 34px;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+
+/* Products link */
+.orders-card a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 205px;
+  padding: 15px 27px;
+
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  background: linear-gradient(110deg, var(--purple), var(--blue));
+  border: 1px solid rgba(190, 179, 255, 0.3);
+  border-radius: 13px;
+
+  box-shadow: 0 10px 30px rgba(94, 76, 255, 0.28);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.orders-card a::after {
+  content: "→";
+  margin-left: 12px;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
 .orders-card a:hover {
-  transform: translateY(-3px);
-  background: var(--cobalt);
-  box-shadow: 0 20px 36px -14px rgba(51, 71, 255, 0.75);
+  transform: translateY(-4px);
+  filter: brightness(1.12);
+  box-shadow: 0 16px 38px rgba(94, 76, 255, 0.42);
 }
-.orders-card a:hover::after { left: 130%; }
-.orders-card a:active { transform: scale(0.96); }
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(8px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
+
+.orders-card a:hover::after {
+  transform: translateX(5px);
 }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: none; }
+
+.orders-card a:active {
+  transform: translateY(-1px) scale(0.98);
 }
-@keyframes gradient-shift {
-  to { background-position: 250% 0; }
+
+/* Animations */
+@keyframes ordersAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
 }
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
-}
-@keyframes ripple {
-  0%   { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(1.9); opacity: 0; }
-}
-@media (max-width: 480px) {
-  .orders-card { border-radius: 28px; }
-  .orders-icon { width: 4.5rem; height: 4.5rem; font-size: 2rem; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .orders-page {
+    min-height: 65vh;
+    padding: 45px 17px;
+  }
+
+  .orders-card {
+    padding: 48px 24px;
+    border-radius: 22px;
+  }
+
+  .orders-icon {
+    width: 74px;
+    height: 74px;
+    font-size: 33px;
+    border-radius: 21px;
+  }
+
+  .orders-card p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .orders-card a {
+    width: 100%;
+    box-sizing: border-box;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orders-page::before,
-  .orders-page::after,
-  .orders-card::before,
-  .orders-card h1,
-  .orders-icon,
-  .orders-icon::after {
+  .orders-card,
+  .orders-icon {
     animation: none;
+  }
+
+  .orders-card a,
+  .orders-card a::after {
+    transition: none;
   }
 }
